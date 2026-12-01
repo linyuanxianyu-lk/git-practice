@@ -62,6 +62,14 @@ function render() {
     ts.textContent = '创建 ' + fmt(t.createdAt) + (t.doneAt ? ' ｜ 完成 ' + fmt(t.doneAt) : '');
     wrap.append(txt, ts);
     li.append(box, wrap);
+        const del = document.createElement('button');
+    del.textContent = '删除';
+    del.style.background = '#c0392b';
+    del.addEventListener('click', () => {
+      tasks = tasks.filter(x => x !== t);
+      save(); render();
+    });
+    li.append(del);
     list.append(li);
   });
 }
