@@ -23,6 +23,7 @@
   <input id="inp" type="text" placeholder="输入工作任务，回车或点添加">
   <button id="add">添加</button>
   <button id="sort">排序</button>
+  <button id="doneall">全部完成</button>
 </div>
 <ul id="list"></ul>
 <script>
@@ -87,6 +88,11 @@ document.getElementById('sort').addEventListener('click', () => {
   save(); render();
 });
 inp.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+document.getElementById('doneall').addEventListener('click', () => {
+  const now = Date.now();
+  tasks.forEach(t => { if (!t.doneAt) t.doneAt = now; });
+  save(); render();
+});
 render();
 </script>
 </body>
