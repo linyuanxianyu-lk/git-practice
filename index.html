@@ -92,7 +92,7 @@ document.getElementById('sort').addEventListener('click', () => {
   tasks.sort((a, b) => a.createdAt - b.createdAt);
   save(); render();
 });
-inp.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) add(); });
 document.getElementById('doneall').addEventListener('click', () => {
   const now = Date.now();
   tasks.forEach(t => { if (!t.doneAt) t.doneAt = now; });
