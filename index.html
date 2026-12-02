@@ -24,6 +24,7 @@
   <button id="add">添加</button>
   <button id="sort">排序</button>
   <button id="doneall">全部完成</button>
+    <button id="clear">清除已完成</button>
 </div>
 <ul id="list"></ul>
 <script>
@@ -91,6 +92,10 @@ inp.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
 document.getElementById('doneall').addEventListener('click', () => {
   const now = Date.now();
   tasks.forEach(t => { if (!t.doneAt) t.doneAt = now; });
+  save(); render();
+});
+document.getElementById('clear').addEventListener('click', () => {
+  tasks = tasks.filter(t => !t.doneAt);
   save(); render();
 });
 render();
