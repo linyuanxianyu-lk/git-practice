@@ -24,7 +24,9 @@
   <button id="add">添加</button>
   <button id="sort">排序</button>
   <button id="doneall">全部完成</button>
-    <button id="clear">清除已完成</button>
+  <button id="clear">清除已完成</button>
+    <span id="count" style="align-self: center; color: #888;"></span>
+
 </div>
 <ul id="list"></ul>
 <script>
@@ -42,6 +44,7 @@ function fmt(t) {
 function save() { localStorage.setItem(KEY, JSON.stringify(tasks)); }
 function render() {
   list.innerHTML = '';
+    document.getElementById('count').textContent = '共 ' + tasks.length + ' 项';
   tasks.forEach(t => {
     const li = document.createElement('li');
     if (t.doneAt) li.className = 'done';
