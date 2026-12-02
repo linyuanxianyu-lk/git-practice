@@ -45,7 +45,7 @@ function fmt(t) {
 function save() { localStorage.setItem(KEY, JSON.stringify(tasks)); }
 function render() {
   list.innerHTML = '';
-    document.getElementById('count').textContent = '共 ' + tasks.length + ' 项';
+    document.getElementById('count').textContent = '共 ' + tasks.length + ' 项，已完成 ' + tasks.filter(t => t.doneAt).length + ' 项';
   tasks.forEach(t => {
     const li = document.createElement('li');
     if (t.doneAt) li.className = 'done';
