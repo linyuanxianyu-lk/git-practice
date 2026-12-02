@@ -102,6 +102,15 @@ document.getElementById('clear').addEventListener('click', () => {
   tasks = tasks.filter(t => !t.doneAt);
   save(); render();
 });
+document.getElementById('export').addEventListener('click', () => {
+  const lines = tasks.map(t => (t.doneAt ? '[x] ' : '[ ] ') + t.text);
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'pjj-tasks.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
 render();
 </script>
 </body>
